@@ -1,0 +1,28 @@
+// MCP Tool Registry - LabVIEW MCP Server Toolkit
+//
+// This VI manages the tool registry (add, remove, list tools)
+//
+// Version: 1.0
+// Date: 2026-04-22
+
+// Features:
+// - Add tool with name, VI reference, description, input schema
+// - Remove tool by name
+// - List all registered tools
+// - Get tool by name
+
+// Tool Data Structure:
+// {
+//   "name": "tool_name",
+//   "vi_ref": <VI Refnum>,
+//   "description": "Tool description",
+//   "input_schema": {
+//     "type": "object",
+//     "properties": {...}
+//   }
+// }
+
+// Usage:
+// 1. Add tools via AddTool VI
+// 2. tools/list returns all registered tools
+// 3. tools/call looks up and executes tool by name

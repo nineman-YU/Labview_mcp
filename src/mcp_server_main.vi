@@ -1,0 +1,44 @@
+// MCP Server Main Entry Point - LabVIEW MCP Server Toolkit
+//
+// This VI is the main entry point for starting the MCP server
+//
+// Version: 1.0
+// Date: 2026-04-22
+// Compatible with: LabVIEW 2022 Q3, LabVIEW 26.1
+
+// Usage:
+// 1. Load configuration from config.json (optional)
+// 2. Initialize JSON adapter (version detection)
+// 3. Initialize HTTP server adapter (version detection)
+// 4. Register default tools (if any)
+// 5. Start HTTP server on configured port
+// 6. Server runs until stopped
+
+// Configuration (config.json):
+// {
+//   "server": {
+//     "port": 36987,
+//     "endpoint": "/mcp/server"
+//   },
+//   "tools": [
+//     {
+//       "name": "tool_name",
+//       "vi_path": "path/to/tool.vi"
+//     }
+//   ]
+// }
+
+// Version Detection:
+// - Checks LabVIEW version at runtime
+// - Loads appropriate HTTP adapter (IG vs native)
+// - Loads appropriate JSON adapter (JKI vs native)
+
+// Error Handling:
+// - Returns error if dependencies not found
+// - Returns error if port already in use
+// - Logs errors to error cluster
+
+// Stop Server:
+// - Call StopServer VI or send shutdown request
+// - Cleanly stops HTTP server
+// - Returns control to caller

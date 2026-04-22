@@ -1,0 +1,103 @@
+// JSON-RPC 2.0 Message Handler - LabVIEW MCP Server Toolkit
+//
+// This VI handles JSON-RPC 2.0 message parsing, validation, routing,
+// and response formatting for the MCP server.
+//
+// Version: 1.0
+// Date: 2026-04-22
+// Compatible with: LabVIEW 2022 Q3, LabVIEW 26.1
+
+// Overview:
+// This VI implements the core JSON-RPC 2.0 handler that:
+// 1. Validates incoming JSON-RPC 2.0 message format
+// 2. Routes methods to appropriate handlers
+// 3. Formats success and error responses
+// 4. Handles malformed requests gracefully
+
+// JSON-RPC 2.0 Message Format:
+// {
+//   "jsonrpc": "2.0",
+//   "id": <integer or string>,
+//   "method": "<string>",
+//   "params": <object or null>,
+//   "result": <object>,    // in response only
+//   "error": <object>      // in error response only
+// }
+
+// Supported Methods:
+// - tools/list      - List available tools
+// - tools/call      - Execute a tool
+// - prompts/list    - List available prompts
+// - prompts/get     - Get a prompt template
+// - resources/list  - List available resources
+// - resources/read  - Read a resource
+// - initialize      - Initialize the server
+// - shutdown        - Shutdown the server
+// - exit            - Exit the application
+
+// Error Codes:
+// -32700: Parse error - Invalid JSON was received
+// -32600: Invalid Request - The JSON sent is not a valid Request object
+// -32601: Method not found - The method does not exist
+// -32602: Invalid params - Invalid method parameters
+// -32603: Internal error - Internal JSON-RPC error
+
+// Usage:
+// 1. Parse incoming request using JSON adapter (ParseJSON)
+// 2. Call this VI with parsed JSON
+// 3. Send response back to client
+
+// Input:
+//   request_json - Parsed JSON variant from incoming request
+//   json_adapter - VI Refnum for JSON adapter implementation
+//   method_handlers - Cluster of method handler VIs
+//
+// Output:
+//   response_json - Response JSON variant
+//   error - Error cluster
+//
+// Error Handling:
+//   - Invalid JSON format -> Return -32700 parse error
+//   - Missing jsonrpc field -> Return -32600 invalid request
+//   - Wrong jsonrpc version -> Return -32600 invalid request
+//   - Missing method field -> Return -32600 invalid request
+//   - Method not found -> Return -32601 method not found
+//   - Invalid params -> Return -32602 invalid params
+//   - Handler error -> Return -32603 internal error
+
+// Response Format:
+// Success:
+//   {
+//     "jsonrpc": "2.0",
+//     "id": <request_id>,
+//     "result": <response_data>
+//   }
+//
+// Error:
+//   {
+//     "jsonrpc": "2.0",
+//     "id": <request_id>,
+//     "error": {
+//       "code": <error_code>,
+//       "message": "<error_message>",
+//       "data": <optional_data>
+//     }
+//   }
+
+// Method Routing:
+//   Method String      -> Handler VI
+//   ------------------ | ----------------
+//   "tools/list"       -> tools_list_handler.vi
+//   "tools/call"       -> tools_call_handler.vi
+//   "prompts/list"     -> prompts_list_handler.vi
+//   "prompts/get"      -> prompts_get_handler.vi
+//   "resources/list"   -> resources_list_handler.vi
+//   "resources/read"   -> resources_read_handler.vi
+//   "initialize"       -> initialize_handler.vi
+//   "shutdown"         -> shutdown_handler.vi
+//   "exit"             -> exit_handler.vi
+
+// Notes:
+// - ID preservation: Response must use same ID as request
+// - Notifications: Requests with null ID are notifications (no response)
+// - Batch requests: Not currently supported (each request separately)

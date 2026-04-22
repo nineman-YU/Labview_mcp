@@ -1,0 +1,22 @@
+// MCP Resources Handler - LabVIEW MCP Server Toolkit
+//
+// This VI handles MCP Resources functionality
+//
+// Version: 1.0
+// Date: 2026-04-22
+
+// Features:
+// - resources/list: List available resources
+// - resources/read: Read a resource by URI
+
+// Resource Format:
+// {
+//   "name": "resource_name",
+//   "uri": "resource://name",
+//   "mimeType": "text/plain",
+//   "text": "Resource content"
+// }
+
+// Usage:
+// 1. resources/list returns all registered resources
+// 2. resources/read with uri returns resource content

@@ -1,0 +1,17 @@
+// JSON-RPC 2.0 Validation Routines - LabVIEW MCP Server Toolkit
+//
+// This VI implements JSON-RPC 2.0 message validation
+//
+// Version: 1.0
+// Date: 2026-04-22
+
+// Validates:
+// 1. jsonrpc field exists and equals "2.0"
+// 2. id field is integer or string (or null for notifications)
+// 3. method field exists and is string
+// 4. params field is optional object or null
+// 5. result and error fields are mutually exclusive
+
+// Returns:
+//   - Valid: True, no error
+//   - Invalid: False, error code (32600), error message

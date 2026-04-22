@@ -1,0 +1,82 @@
+// MCP Tool Handler - LabVIEW MCP Server Toolkit
+//
+// This VI handles MCP Tool registration, discovery, and execution
+//
+// Version: 1.0
+// Date: 2026-04-22
+// Compatible with: LabVIEW 2022 Q3, LabVIEW 26.1
+
+// Overview:
+// This VI implements the MCP Tools functionality:
+// - tools/list: List all registered tools with JSON Schema
+// - tools/call: Execute a tool with provided arguments
+
+// MCP Tool Format:
+// {
+//   "name": "tool_name",
+//   "description": "Tool description",
+//   "inputSchema": {
+//     "type": "object",
+//     "properties": {
+//       "param1": {"type": "string"},
+//       "param2": {"type": "number"}
+//     }
+//   }
+// }
+
+// Tool Execution Flow:
+// 1. Request contains: {"name": "tool_name", "arguments": {...}}
+// 2. Find tool by name
+// 3. Validate arguments against inputSchema
+// 4. Execute target VI with arguments
+// 5. Return result
+
+// Input:
+//   request_type - "list" or "call"
+//   tool_registry - Cluster of registered tools
+//   arguments - Tool arguments (for call)
+//
+// Output:
+//   response - Tool list (for list) or result (for call)
+//   error - Error cluster
+
+// Tools List Response:
+// {
+//   "tools": [
+//     {
+//       "name": "tool1",
+//       "description": "Tool 1 description",
+//       "inputSchema": {...}
+//     },
+//     {
+//       "name": "tool2",
+//       "description": "Tool 2 description",
+//       "inputSchema": {...}
+//     }
+//   ]
+// }
+
+// Tools Call Response:
+// Success:
+//   {
+//     "result": <tool_return_value>
+//   }
+// Error:
+//   {
+//     "error": {
+//       "code": -32601 or -32602,
+//       "message": "Tool not found / Invalid params"
+//     }
+//   }
+
+// Input Parameter Types:
+// - string: LabVIEW string
+// - number: LabVIEW numeric (double)
+// - boolean: LabVIEW boolean
+// - object: LabVIEW cluster/array
+// - array: LabVIEW array
+
+// Notes:
+// - Tools are registered with VI references
+// - Parameter validation against JSON Schema
+// - VI execution via VI Server or direct reference

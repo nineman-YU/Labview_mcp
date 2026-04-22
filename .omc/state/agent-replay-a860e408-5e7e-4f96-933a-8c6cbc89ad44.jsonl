@@ -1,0 +1,14 @@
+{"t":0,"agent":"system","event":"keyword_detected","keyword":"ultrathink"}
+{"t":0,"agent":"a0557e5","agent_type":"general-purpose","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"aa17a3a","agent_type":"general-purpose","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"ab48de9","agent_type":"general-purpose","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"aa17a3a","agent_type":"general-purpose","event":"agent_stop","success":true,"duration_ms":868629}
+{"t":0,"agent":"ab48de9","agent_type":"general-purpose","event":"agent_stop","success":true,"duration_ms":1770855}
+{"t":0,"agent":"a0557e5","agent_type":"general-purpose","event":"agent_stop","success":true,"duration_ms":5845250}
+{"t":0,"agent":"aa3892a","agent_type":"unknown","event":"agent_stop","success":true}
+{"t":0,"agent":"system","event":"keyword_detected","keyword":"ralph"}
+{"t":0,"agent":"system","event":"mode_change","mode_from":"none","mode_to":"ralph"}
+{"t":0,"agent":"system","event":"skill_invoked","skill_name":"oh-my-claudecode:ralph"}
+{"t":0,"agent":"a5a1c8e","agent_type":"general-purpose","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a5a1c8e","agent_type":"general-purpose","event":"agent_stop","success":true,"duration_ms":6644524}
+{"t":0,"agent":"acfa841","agent_type":"unknown","event":"agent_stop","success":true}

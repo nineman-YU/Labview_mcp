@@ -1,0 +1,7 @@
+{
+  "tool_name": "WebFetch",
+  "tool_input_preview": "{\"url\":\"https://raw.githubusercontent.com/JanGoebel/LabVIEW-MCP-Server-Toolkit/main/.github/workflows/main.yml\",\"prompt\":\"Show the complete workflow file content for CI/CD information and version deta...",
+  "error": "Request failed with status code 404",
+  "timestamp": "2026-04-21T08:04:07.592Z",
+  "retry_count": 1
+}

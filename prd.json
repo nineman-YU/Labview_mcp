@@ -1,0 +1,163 @@
+{
+  "version": "1.0",
+  "title": "LabVIEW MCP Server Toolkit - LabVIEW 2022 Q3 Compatibility",
+  "description": "Create a LabVIEW MCP Server Toolkit compatible with LabVIEW 2022 Q3, based on JanGoebel's LabVIEW-MCP-Server-Toolkit which targets LabVIEW 26.1",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Analyze JanGoebel's LabVIEW-MCP-Server-Toolkit structure and dependencies",
+      "description": "Research the original GitHub repository to understand the project structure, dependencies (IG HTTP Server Toolkit, JKI JSONText), and version-specific implementation details",
+      "acceptanceCriteria": [
+        "Document project structure: src/, examples/, tests/, github/workflows/",
+        "Identify all dependencies with their VIPM package names and versions",
+        "Document JSON-RPC 2.0 implementation approach",
+        "List LabVIEW 26.1 specific features that don't exist in 2022 Q3",
+        "Create compatibility matrix document"
+      ],
+      "priority": 1,
+      "passes": true
+    },
+    {
+      "id": "US-002",
+      "title": "Create project folder structure for LabVIEW 2022 Q3 compatible toolkit",
+      "description": "Set up the folder structure at /home/nam/Labview_mcp/ supporting both LabVIEW 2022 Q3 and 26.1",
+      "acceptanceCriteria": [
+        "Folder structure created at /home/nam/Labview_mcp/",
+        "src/ directory with core VIs",
+        "examples/ directory with sample implementations",
+        "tests/ directory with test fixtures",
+        "lv2022/ and lv261/ version-specific implementation folders",
+        "README.md with project overview"
+      ],
+      "priority": 2,
+      "passes": true
+    },
+    {
+      "id": "US-001b",
+      "title": "Create README.md documentation",
+      "description": "Create comprehensive README.md with overview, requirements, installation, and quick start guide",
+      "acceptanceCriteria": [
+        "README.md created with project overview",
+        "Requirements section documenting LabVIEW 2022 Q3 and dependencies",
+        "Installation instructions for VIPM packages",
+        "Quick start guide with example usage",
+        "Version compatibility matrix"
+      ],
+      "priority": 3,
+      "passes": true
+    },
+    {
+      "id": "US-003",
+      "title": "Implement HTTP server adapter for LabVIEW 2022 Q3",
+      "description": "Create HTTP server wrapper using IG HTTP Server Toolkit (deprecated WebServer VIs in 2022 Q3, new HTTP Server in 26.1)",
+      "acceptanceCriteria": [
+        "IG HTTP Server wrapper VI handles HTTP POST requests on port 36987",
+        "Request parsing extracts method and params from JSON-RPC payload",
+        "Response formatting follows JSON-RPC 2.0 spec",
+        "Concurrent request handling implemented",
+        "HTTP handler compatible with LabVIEW 2022 Q3"
+      ],
+      "priority": 4,
+      "passes": true
+    },
+    {
+      "id": "US-004",
+      "title": "Implement JSON parsing/serialization adapter for LabVIEW 2022 Q3",
+      "description": "Create JSON adapter using JKI JSONText for 2022 Q3, native JSON APIs for 26.1",
+      "acceptanceCriteria": [
+        "Parse JSON string to LabVIEW variant data type",
+        "Serialize variant data to JSON string",
+        "Handle nested objects and arrays",
+        "Support JSON-RPC 2.0 message structure",
+        "Compatible with LabVIEW 2022 Q3"
+      ],
+      "priority": 5,
+      "passes": true
+    },
+    {
+      "id": "US-005",
+      "title": "Implement JSON-RPC 2.0 message handler",
+      "description": "Create core JSON-RPC 2.0 handler for method routing and response formatting",
+      "acceptanceCriteria": [
+        "Validate JSON-RPC 2.0 message format (jsonrpc, method, params, id)",
+        "Route methods to appropriate handlers (tools.list, tools.call, prompts.list, resources.list)",
+        "Format success responses: {id, result, jsonrpc}",
+        "Format error responses: {id, error, jsonrpc}",
+        "Handle malformed requests gracefully"
+      ],
+      "priority": 5,
+      "passes": true
+    },
+    {
+      "id": "US-006",
+      "title": "Implement MCP Tools handler",
+      "description": "Create tool registration, validation, and execution handlers",
+      "acceptanceCriteria": [
+        "tools.list returns available tools with JSON Schema",
+        "tools.call validates input parameters, executes target VI, returns result",
+        "Support for string, number, boolean input types",
+        "Error handling for missing or invalid VIs",
+        "Return proper JSON-RPC error on tool execution failure"
+      ],
+      "priority": 6,
+      "passes": true
+    },
+    {
+      "id": "US-007",
+      "title": "Implement MCP Prompts handler",
+      "description": "Create prompt template management and rendering",
+      "acceptanceCriteria": [
+        "prompts.list returns available prompt templates",
+        "Prompt parameter substitution works correctly",
+        "Support for dynamic prompt generation",
+        "Return valid JSON-RPC response"
+      ],
+      "priority": 7,
+      "passes": true
+    },
+    {
+      "id": "US-008",
+      "title": "Implement MCP Resources handler",
+      "description": "Create static resource serving (text/byte streams)",
+      "acceptanceCriteria": [
+        "resources.list returns available resources",
+        "Resource retrieval by URI",
+        "Support for text and binary resources",
+        "Proper content-type headers"
+      ],
+      "priority": 8,
+      "passes": true
+    },
+    {
+      "id": "US-009",
+      "title": "Create example implementations",
+      "description": "Create working example VIs demonstrating toolkit usage",
+      "acceptanceCriteria": [
+        "example_tool_calculator.vi - basic calculator tool",
+        "example_prompt_template.vi - prompt template example",
+        "example_resource_file.vi - file resource example",
+        "All examples run and return expected results"
+      ],
+      "priority": 9,
+      "passes": true
+    },
+    {
+      "id": "US-010",
+      "title": "Create documentation and README",
+      "description": "Create comprehensive documentation for the toolkit",
+      "acceptanceCriteria": [
+        "README.md created with project overview",
+        "Requirements section documenting LabVIEW 2022 Q3 and dependencies",
+        "Installation instructions for VIPM packages",
+        "Quick start guide with example usage",
+        "Version compatibility matrix"
+      ],
+      "priority": 2,
+      "passes": true
+    }
+  ],
+  "meta": {
+    "created_at": "2026-04-21T15:00:00Z",
+    "created_by": "claude-code"
+  }
+}

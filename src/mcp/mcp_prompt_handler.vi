@@ -1,0 +1,24 @@
+// MCP Prompts Handler - LabVIEW MCP Server Toolkit
+//
+// This VI handles MCP Prompts functionality
+//
+// Version: 1.0
+// Date: 2026-04-22
+
+// Features:
+// - prompts/list: List available prompt templates
+// - prompts/get: Get a specific prompt template
+
+// Prompt Format:
+// {
+//   "name": "prompt_name",
+//   "description": "Prompt description",
+//   "template": "Hello, {{name}}!",
+//   "arguments": [
+//     {"name": "name", "description": "User name"}
+//   ]
+// }
+
+// Usage:
+// 1. prompts/list returns all registered prompts
+// 2. prompts/get with name returns specific prompt
